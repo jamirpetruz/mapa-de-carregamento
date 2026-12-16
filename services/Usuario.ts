@@ -75,7 +75,8 @@ export async function createUsuario(
 
         const result = await pool
             .request()
-            .input("username", sql.VarChar(100), user.username)
+            // O formulário não pede username, mas a coluna é UNIQUE: usa o e-mail
+            .input("username", sql.VarChar(100), user.username || user.email)
             .input("name", sql.VarChar(150), user.name)
             .input("email", sql.VarChar(150), user.email)
             .input("password", sql.VarChar(255), passwordHash)

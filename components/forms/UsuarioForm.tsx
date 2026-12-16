@@ -52,6 +52,11 @@ export default function UsuarioForm({
         event.preventDefault()
         if (mode == 'create') {
             const result = await createUsuarioAction(form)
+            if (result) {
+                alert('Usuário cadastrado com sucesso')
+            } else {
+                alert('Falha ao cadastrar usuário. Verifique se o e-mail já está cadastrado.')
+            }
         } else {
             const result = await updateUsuarioAction(form)
             if (result) {
