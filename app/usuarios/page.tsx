@@ -38,11 +38,11 @@ function getRoleClass(role: string) {
 export default function Usuarios() {
     const [modalVisible, setModalVisible] = useState(false)
     const [modalMode, setModalMode] = useState<'create' | 'update'>('create')
-    const [selectedUsuario, setSelectedUsuario] = useState<IUsuario | null>(null)
+    const [selectedUsuario, setSelectedUsuario] = useState<Omit<IUsuario, "password"> | null>(null)
     const handleModal = () => {
         setModalVisible(!modalVisible)
     }
-    const [usuarios, setUsuarios] = useState<IUsuario[]>([])
+    const [usuarios, setUsuarios] = useState<Omit<IUsuario, "password">[]>([])
 
     useEffect(() => {
         const loadUsuarios = async () => {

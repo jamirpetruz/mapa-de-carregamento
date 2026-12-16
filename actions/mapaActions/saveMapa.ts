@@ -25,7 +25,7 @@ export async function saveMapa(cab: IMapaCab, lines: IMapaLinePayload[], usuario
 export async function updateMapaAction(cab: IMapaCab, lines: IMapaLinePayload[], usuario_id: string) {
     const session = await requireAuth()
     const result = await updateMapaHana(cab, lines, usuario_id);
-    if (result) {
+    if (result.success) {
         return {
             success: true,
             msg: 'Mapa atualizado com sucesso !'

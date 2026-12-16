@@ -13,7 +13,7 @@ import {
 } from "react-icons/io5"
 
 interface UsuarioFormProps {
-    selectedUsuario: IUsuario | null
+    selectedUsuario: Omit<IUsuario, "password"> | null
     mode: 'create' | 'update'
     onSubmit?: (data: IUsuario) => void
     onCancel?: () => void
@@ -35,7 +35,7 @@ export default function UsuarioForm({
         email: selectedUsuario?.email ?? '',
         password: '',
         role: selectedUsuario?.role ?? '',
-        ativo: selectedUsuario?.ativo ?? false,
+        ativo: selectedUsuario?.ativo ?? true,
     })
 
     function handleChange<K extends keyof IUsuario>(

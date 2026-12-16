@@ -3,7 +3,7 @@ import { IUsuario } from "@/types/Usuario";
 import bcrypt from "bcrypt";
 import sql from "mssql";
 
-export async function findAllUsuarios(): Promise<IUsuario[]> {
+export async function findAllUsuarios(): Promise<Omit<IUsuario, "password">[]> {
     const pool = await getSQLServerPool();
 
     const query = `
@@ -12,7 +12,6 @@ export async function findAllUsuarios(): Promise<IUsuario[]> {
             username,
             name,
             email,
-            password,
             ativo,
             role,
             createdAt
@@ -22,7 +21,7 @@ export async function findAllUsuarios(): Promise<IUsuario[]> {
 
     try {
         const result = await pool.request().query(query);
-        return result.recordset as IUsuario[];
+        return result.recordset as Omit<IUsuario, "password">[];
     } catch (error) {
         console.log(error)
         return []
