@@ -90,7 +90,7 @@ export default function ConsultaRomaneio() {
 
         const inputClass =
     "w-full px-2.5 py-1 text-xs bg-gray-50 border border-gray-200 rounded-md " +
-    "focus:bg-white focus:ring-1 focus:ring-blue-500/20 focus:border-blue-500 " +
+    "focus:bg-white focus:ring-1 focus:ring-petruz-700/20 focus:border-petruz-600 " +
     "outline-none transition";
 
     return (
@@ -151,7 +151,7 @@ export default function ConsultaRomaneio() {
                                         type="button"
                                         onClick={buscarRomaneios}
                                         disabled={loading}
-                                        className='bg-blue-600 px-2 py-1.5 text-white rounded cursor-pointer'
+                                        className='bg-petruz-700 px-2 py-1.5 text-white rounded cursor-pointer'
                                     >
                                         <FaSearch size={13} />
                                     </button>
@@ -237,7 +237,7 @@ export default function ConsultaRomaneio() {
 
                                             {!loading && romaneios.map((romaneio) => (
                                                 <tr key={romaneio.Code} className="hover:bg-gray-50">
-                                                    <td className="px-3 py-1.5"><a className="text-blue-500" href={`/mapa-de-carregamento?code=${romaneio.Code}`}>{romaneio.Code}</a></td>
+                                                    <td className="px-3 py-1.5"><a className="text-petruz-600" href={`/mapa-de-carregamento?code=${romaneio.Code}`}>{romaneio.Code}</a></td>
                                                     <td className="px-3 py-1.5 whitespace-nowrap">
                                                         {new Date(romaneio.U_Data).toLocaleDateString()}
                                                     </td>

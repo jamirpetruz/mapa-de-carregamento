@@ -115,7 +115,7 @@ export default function ConsultaMapaDeCarregamento() {
 
   const inputClass =
     "w-full px-2.5 py-1 text-xs bg-gray-50 border border-gray-200 rounded-md " +
-    "focus:bg-white focus:ring-1 focus:ring-blue-500/20 focus:border-blue-500 " +
+    "focus:bg-white focus:ring-1 focus:ring-petruz-700/20 focus:border-petruz-600 " +
     "outline-none transition";
 
   return (
@@ -184,7 +184,7 @@ export default function ConsultaMapaDeCarregamento() {
                       type="button"
                       onClick={buscarMapas}
                       disabled={loading}
-                      className="bg-blue-600 px-2 py-1.5 text-white rounded cursor-pointer"
+                      className="bg-petruz-700 px-2 py-1.5 text-white rounded cursor-pointer"
                     >
                       <FaSearch size={13} />
                     </button>
@@ -280,7 +280,7 @@ export default function ConsultaMapaDeCarregamento() {
                         {/* DADOS */}
                         {!loading && mapas.map((mapa, index) => (
                           <tr key={`${mapa.Code}-${index}`} className="hover:bg-gray-50 transition">
-                            <td className="px-3 py-1.5 font-medium"><a className="text-blue-500" href={`/mapa-de-carregamento?code=${mapa.Code}`}>{mapa.Code}</a></td>
+                            <td className="px-3 py-1.5 font-medium"><a className="text-petruz-600" href={`/mapa-de-carregamento?code=${mapa.Code}`}>{mapa.Code}</a></td>
                             <td className="px-3 py-1.5">{new Date(mapa.U_Data).toLocaleDateString()}</td>
                             <td className="px-3 py-1.5">{mapa.U_NPedido}</td>
                             <td className="px-3 py-1.5">{mapa.U_CodItem}</td>

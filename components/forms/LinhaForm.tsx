@@ -14,13 +14,17 @@ interface LinhaFormProps {
     numPedido: number | null
     addLine: (line: IMapaLinePayload) => void
     handleModal: Function
+    // Com initialLine o formulário edita essa linha em vez de criar uma nova
+    initialLine?: IMapaLinePayload
+    updateLine?: (id: string, line: IMapaLinePayload) => void
 }
 function generateId(): string {
     return Date.now().toString(36) + Math.random().toString(36).substring(2, 9);
 }
 export function LinhaForm(props: LinhaFormProps) {
     const [lotes, setLotes] = useState<string[]>([])
-    const [line, setLine] = useState<IMapaLinePayload>({
+    const editando = !!props.initialLine
+    const [line, setLine] = useState<IMapaLinePayload>(props.initialLine ? { ...props.initialLine } : {
         id: generateId(),
         Code: '',
         U_CodItem: "",
@@ -49,6 +53,13 @@ export function LinhaForm(props: LinhaFormProps) {
     })
 
     useEffect(() => {
+        if (props.initialLine) {
+            // Edição: mantém os dados da linha e só carrega os lotes do item
+            if (props.initialLine.U_CodItem) {
+                findLotesByItem(props.numPedido, props.initialLine.U_CodItem).then(setLotes)
+            }
+            return
+        }
         const getEndereco = async () => {
             const endereco = await loadEndereco(props.numPedido)
             handleChange('U_Pais', endereco.pais)
@@ -173,6 +184,7 @@ export function LinhaForm(props: LinhaFormProps) {
                                 onChange={async (e) => {
                                     const U_CodItem = e.target.value
                                     handleChange('U_CodItem', U_CodItem)
+                                    handleChange('U_Lote', '')
                                     await Promise.all([
                                         await loadLotes(U_CodItem),
                                         await loadItemDesc(U_CodItem),
@@ -183,6 +195,9 @@ export function LinhaForm(props: LinhaFormProps) {
                                 }}
                             >
                                 <option value="">Selecione um item</option>
+                                {line.U_CodItem && !props.itemsCode.includes(line.U_CodItem) && (
+                                    <option value={line.U_CodItem}>{line.U_CodItem}</option>
+                                )}
                                 {props.itemsCode.map((item) => {
                                     return (
                                         <option key={item} value={item}>
@@ -201,6 +216,7 @@ export function LinhaForm(props: LinhaFormProps) {
                                 className="mt-0.5 h-7 w-full rounded border px-2 text-xs"
                                 name=""
                                 id=""
+                                value={line.U_Lote}
                                 onChange={async (e) => {
                                     const U_Lote = e.target.value
                                     handleChange('U_Lote', U_Lote)
@@ -213,6 +229,9 @@ export function LinhaForm(props: LinhaFormProps) {
                                 }}
                             >
                                 <option value="">Selecione um lote</option>
+                                {line.U_Lote && !lotes.includes(line.U_Lote) && (
+                                    <option value={line.U_Lote}>{line.U_Lote}</option>
+                                )}
                                 {lotes.map((lote, index) => {
                                     return (
                                         <option key={index} value={lote}>
@@ -510,6 +529,7 @@ export function LinhaForm(props: LinhaFormProps) {
                                 name="U_PPalet"
                                 step="0.1"
                                 className="mt-0.5 h-7 w-full rounded border px-2 text-xs"
+                                value={line.U_PPalet}
                                 onChange={(e) => {
                                     handleChange('U_PPalet', Number(e.target.value))
                                 }}
@@ -583,6 +603,7 @@ export function LinhaForm(props: LinhaFormProps) {
                                 name="U_NPalet"
                                 step="any"
                                 className="mt-0.5 h-7 w-full rounded border px-2 text-xs"
+                                value={line.U_NPalet}
                                 onChange={(e) => {
                                     handleChange('U_NPalet', Number(e.target.value))
                                 }}
@@ -596,19 +617,24 @@ export function LinhaForm(props: LinhaFormProps) {
                     <button
                         type="button"
                         className="h-8 rounded border px-3 text-xs"
+                        onClick={() => props.handleModal()}
                     >
                         Cancelar
                     </button>
 
                     <button
                         type="button"
-                        className="h-8 rounded bg-blue-600 px-3 text-xs text-white hover:bg-blue-700"
+                        className="h-8 rounded bg-petruz-700 px-3 text-xs text-white hover:bg-petruz-800"
                         onClick={() => {
-                            props.addLine(line)
+                            if (editando) {
+                                props.updateLine?.(line.id!, line)
+                            } else {
+                                props.addLine(line)
+                            }
                             props.handleModal()
                         }}
                     >
-                        Adicionar Item
+                        {editando ? 'Salvar Alterações' : 'Adicionar Item'}
                     </button>
                 </div>
             </div>

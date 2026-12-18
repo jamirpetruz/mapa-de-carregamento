@@ -32,7 +32,7 @@ export function SideBar({ collapsed }: SideBarProps) {
                 flex
                 flex-col
                 justify-between
-                bg-slate-800
+                bg-petruz-900
                 border-r
                 transition-all
                 duration-300
@@ -48,7 +48,7 @@ export function SideBar({ collapsed }: SideBarProps) {
                 {/* Mapa de Carregamento */}
                 <a
                     href="/mapa-de-carregamento"
-                    className={`${SIDEBAR_ITEM_CLASS} text-white hover:bg-slate-900`}
+                    className={`${SIDEBAR_ITEM_CLASS} text-white hover:bg-petruz-800`}
                 >
 
                     <span className={SIDEBAR_ICON_CLASS}>
@@ -79,7 +79,7 @@ export function SideBar({ collapsed }: SideBarProps) {
                         <Accordion.Heading>
 
                             <Accordion.Trigger
-                                className={`${SIDEBAR_ITEM_CLASS} text-white hover:bg-slate-900`}
+                                className={`${SIDEBAR_ITEM_CLASS} text-white hover:bg-petruz-800`}
                             >
 
                                 <span className="flex items-center w-full">
@@ -108,20 +108,20 @@ export function SideBar({ collapsed }: SideBarProps) {
 
                         </Accordion.Heading>
 
-                        <Accordion.Panel className="bg-slate-500">
+                        <Accordion.Panel className="bg-petruz-950">
 
                             <Accordion.Body className="p-0 m-0">
 
                                 <a
                                     href="/consultas/mapa-de-carregamento"
-                                    className="w-full h-10 px-4 pl-12 flex items-center text-sm text-white hover:bg-slate-700"
+                                    className="w-full h-10 px-4 pl-12 flex items-center text-sm text-white hover:bg-petruz-800"
                                 >
                                     Mapa de Carregamento
                                 </a>
 
                                 <a
                                     href="/consultas/romaneio"
-                                    className="w-full h-10 px-4 pl-12 flex items-center text-sm text-white hover:bg-slate-700"
+                                    className="w-full h-10 px-4 pl-12 flex items-center text-sm text-white hover:bg-petruz-800"
                                 >
                                     Romaneio
                                 </a>
@@ -138,7 +138,7 @@ export function SideBar({ collapsed }: SideBarProps) {
                     <span>
                         <a
                             href="/usuarios"
-                            className={`${SIDEBAR_ITEM_CLASS} text-yellow-500 hover:bg-slate-900`}
+                            className={`${SIDEBAR_ITEM_CLASS} text-petruz-orange hover:bg-petruz-800`}
                         >
 
                             <span className={SIDEBAR_ICON_CLASS}>
@@ -163,7 +163,7 @@ export function SideBar({ collapsed }: SideBarProps) {
 
                         <a
                             href="/logs"
-                            className={`${SIDEBAR_ITEM_CLASS} text-yellow-500 hover:bg-slate-900`}
+                            className={`${SIDEBAR_ITEM_CLASS} text-petruz-orange hover:bg-petruz-800`}
                         >
 
                             <span className={SIDEBAR_ICON_CLASS}>

@@ -1,6 +1,6 @@
 'use server'
 import { requireAuth } from "@/lib/auth";
-import { saveMapaDeCarregamento, saveMapaHana, updateMapaHana } from "@/services/MapaDeCarregamento";
+import { deleteMapaHana, saveMapaDeCarregamento, saveMapaHana, updateMapaHana } from "@/services/MapaDeCarregamento";
 import { proximoCode } from "@/services/ProximoCode";
 import { IMapaCab } from "@/types/MapaCab";
 import { IMapaLine } from "@/types/MapaLine";
@@ -40,4 +40,10 @@ export async function updateMapaAction(cab: IMapaCab, lines: IMapaLinePayload[],
 export async function proximoCodeAction(){
     const result = await proximoCode()
     return result
+}
+
+export async function deleteMapaAction(code: string) {
+    const session = await requireAuth()
+    // Autor do log vem da sessão, não do navegador
+    return deleteMapaHana(String(code ?? '').trim(), session.user.id)
 }

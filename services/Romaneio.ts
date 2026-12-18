@@ -60,7 +60,7 @@ INNER JOIN
         SUM(T2."U_PLiq") AS "Liq_Geral",
         SUM(T2."U_PBru") AS "Bru_Geral",
         SUM(T2."U_Quant") AS "Quant_Geral",
-        COUNT(*) AS "U_NPalet"
+        COUNT(DISTINCT T2."U_NPalet") AS "U_NPalet"
     FROM "${HANA_DATABASE}"."@MAP_CAR_LIN" T2
     GROUP BY T2."Code"
 ) Totais
@@ -145,7 +145,7 @@ export async function findRomaneioByCode(code: string): Promise<IRomaneio> {
                 SUM(T2."U_PLiq") AS "Liq_Geral",
                 SUM(T2."U_PBru") AS "Bru_Geral",
                 SUM(T2."U_Quant") AS "Quant_Geral",
-                COUNT(*) AS "U_NPalet"
+                COUNT(DISTINCT T2."U_NPalet") AS "U_NPalet"
             FROM "${HANA_DATABASE}"."@MAP_CAR_LIN" T2
             GROUP BY T2."Code"
         ) Totais

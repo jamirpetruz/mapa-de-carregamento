@@ -1,7 +1,7 @@
 'use server'
 
 import { requireAuth } from "@/lib/auth"
-import { findMapaDeCarregamentoByCode, findMapaLinesByCode, findMapasDeCarregamentoByDates } from "@/services/MapaDeCarregamento"
+import { CampoBuscaMapa, findMapaDeCarregamentoByCode, findMapaLinesByCode, findMapasByCampo, findMapasDeCarregamentoByDates, IMapaBusca } from "@/services/MapaDeCarregamento"
 import { IMapaCab } from "@/types/MapaCab"
 import { IMapaCarregamento } from "@/types/MapaDeCarregamento"
 import { IMapaLine } from "@/types/MapaLine"
@@ -23,4 +23,12 @@ export async function findMapaLinesAction(code: string): Promise<IMapaLinePayloa
     const session = await requireAuth()
     const mapaLines = await findMapaLinesByCode(code)
     return mapaLines
+}
+
+export async function findMapasByCampoAction(campo: CampoBuscaMapa, valor: string): Promise<IMapaBusca[]>{
+    await requireAuth()
+    const texto = valor.trim()
+    if (!texto) return []
+    if ((campo === 'pedido' || campo === 'code') && !/^\d+$/.test(texto)) return []
+    return findMapasByCampo(campo, texto)
 }

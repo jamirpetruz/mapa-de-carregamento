@@ -1,6 +1,5 @@
 'use client'
 import { findLotesByItem } from "@/actions/loteActions/findLote";
-import { IMapaLine } from "@/types/MapaLine";
 import { IMapaLinePayload } from "@/types/MapaLinePayload";
 import { useState } from "react";
 import { FaRegEdit } from "react-icons/fa";
@@ -10,7 +9,7 @@ interface MapaLineProps {
     line: IMapaLinePayload
     numPedido: number | null
     items: string[]
-    onChange: (id: string, newLine: IMapaLine) => void
+    onEdit: (line: IMapaLinePayload) => void
     removeLine: (id: string) => void
 }
 
@@ -24,7 +23,14 @@ export function MapaLine(props: MapaLineProps) {
     return (
         <tr className="odd:bg-white even:bg-gray-200">
             <td>
-                <IoCloseCircle size={22} className="text-red-500" onClick={() => props.removeLine(props.line.id!!)} />
+                <div className="flex items-center gap-1 px-1">
+                    <button type="button" title="Editar item" className="cursor-pointer text-petruz-700" onClick={() => props.onEdit(props.line)}>
+                        <FaRegEdit size={17} />
+                    </button>
+                    <button type="button" title="Remover item" className="cursor-pointer text-red-500" onClick={() => props.removeLine(props.line.id!)}>
+                        <IoCloseCircle size={22} />
+                    </button>
+                </div>
             </td>
             {/*codigo do iem*/}
             <td className={TD_CLASS}>{props.line.U_CodItem}</td>

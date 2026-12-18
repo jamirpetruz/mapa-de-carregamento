@@ -1,7 +1,7 @@
 @import "tailwindcss";
-@import "@heroui/styles"; 
+@import "@heroui/styles";
 :root {
-  --background: #fdfdfd;
+  --background: #f7f2f5;
   --foreground: #171717;
 }
 
@@ -12,11 +12,27 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/*
+ * Cores da Petruz, tiradas de petruz.com:
+ * vinho #812160 (principal), açaí #51294F, magenta #B51F77,
+ * laranja #F68B1F (destaque), rosado #E9DEE3 (fundo).
+ */
+@theme {
+  --color-petruz-50: #fbf3f8;
+  --color-petruz-100: #f7e4ef;
+  --color-petruz-200: #efc7dd;
+  --color-petruz-300: #e19ac0;
+  --color-petruz-400: #c95a96;
+  --color-petruz-500: #b51f77;
+  --color-petruz-600: #9c2069;
+  --color-petruz-700: #812160;
+  --color-petruz-800: #6a2459;
+  --color-petruz-900: #51294f;
+  --color-petruz-950: #3a1c38;
+  --color-petruz-orange: #f68b1f;
+  --color-petruz-orange-dark: #e0760c;
+  --color-petruz-rose: #e9dee3;
+  --color-petruz-mint: #c4e0d4;
 }
 
 body {

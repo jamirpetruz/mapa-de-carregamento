@@ -47,7 +47,7 @@ export default function LoginPage() {
     }
 
     return (
-        <main className="min-h-screen bg-gray-100 flex items-center justify-center px-4">
+        <main className="min-h-screen bg-petruz-rose flex items-center justify-center px-4">
 
             <div className="w-full max-w-md">
 
@@ -60,7 +60,7 @@ export default function LoginPage() {
                             className="
                                 w-14
                                 h-14
-                                bg-blue-600
+                                bg-linear-to-br from-petruz-900 via-petruz-700 to-petruz-500
                                 rounded-xl
                                 flex
                                 items-center
@@ -151,9 +151,9 @@ export default function LoginPage() {
                                         rounded-lg
                                         outline-none
                                         transition
-                                        focus:border-blue-500
+                                        focus:border-petruz-600
                                         focus:ring-2
-                                        focus:ring-blue-100
+                                        focus:ring-petruz-100
                                     "
                                 />
 
@@ -217,9 +217,9 @@ export default function LoginPage() {
                                         rounded-lg
                                         outline-none
                                         transition
-                                        focus:border-blue-500
+                                        focus:border-petruz-600
                                         focus:ring-2
-                                        focus:ring-blue-100
+                                        focus:ring-petruz-100
                                     "
                                 />
 
@@ -275,9 +275,9 @@ export default function LoginPage() {
                             className="
                                 w-full
                                 py-2.5
-                                bg-blue-600
-                                hover:bg-blue-700
-                                disabled:bg-blue-400
+                                bg-petruz-700
+                                hover:bg-petruz-800
+                                disabled:bg-petruz-400
                                 text-white
                                 rounded-lg
                                 font-medium

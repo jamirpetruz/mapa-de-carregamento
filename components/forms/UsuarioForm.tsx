@@ -118,9 +118,9 @@ export default function UsuarioForm({
                                 border-gray-300
                                 rounded-lg
                                 outline-none
-                                focus:border-blue-500
+                                focus:border-petruz-600
                                 focus:ring-2
-                                focus:ring-blue-100
+                                focus:ring-petruz-100
                             "
                             required
                         />
@@ -163,9 +163,9 @@ export default function UsuarioForm({
                                 border-gray-300
                                 rounded-lg
                                 outline-none
-                                focus:border-blue-500
+                                focus:border-petruz-600
                                 focus:ring-2
-                                focus:ring-blue-100
+                                focus:ring-petruz-100
                             "
                             required
                         />
@@ -208,9 +208,9 @@ export default function UsuarioForm({
                                 border-gray-300
                                 rounded-lg
                                 outline-none
-                                focus:border-blue-500
+                                focus:border-petruz-600
                                 focus:ring-2
-                                focus:ring-blue-100
+                                focus:ring-petruz-100
                             "
                             required={!selectedUsuario?.userId}
                             minLength={6}
@@ -280,9 +280,9 @@ export default function UsuarioForm({
                 bg-white
                 outline-none
                 appearance-none
-                focus:border-blue-500
+                focus:border-petruz-600
                 focus:ring-2
-                focus:ring-blue-100
+                focus:ring-petruz-100
             "
                         >
                             <option value="user">
@@ -314,8 +314,8 @@ export default function UsuarioForm({
                             border border-gray-300
                             rounded-lg bg-white
                             outline-none
-                            focus:border-blue-500
-                            focus:ring-2 focus:ring-blue-100
+                            focus:border-petruz-600
+                            focus:ring-2 focus:ring-petruz-100
                         "
                     >
                         <option value="1">Ativo</option>
@@ -330,7 +330,7 @@ export default function UsuarioForm({
             <div className="flex justify-end gap-3 border-t border-gray-200 pt-5">
                 <button
                     type="submit"
-                    className="cursor-pointer inline-flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium rounded-lg shadow-xs transition"
+                    className="cursor-pointer inline-flex items-center gap-2 px-4 py-2 bg-petruz-700 hover:bg-petruz-800 text-white text-xs font-medium rounded-lg shadow-xs transition"
                 >
                     Salvar
                 </button>

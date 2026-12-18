@@ -42,7 +42,7 @@ export function SideBarLayout({ children }: { children: React.ReactNode }) {
 
     return (
         <>
-            <header className="h-[60px] w-full bg-slate-900 flex items-center justify-between px-4 md:px-6">
+            <header className="h-[60px] w-full bg-linear-to-r from-petruz-900 via-petruz-700 to-petruz-500 shadow-sm flex items-center justify-between px-4 md:px-6">
 
                 {/* Lado esquerdo */}
                 <div className="flex items-center gap-4">
@@ -50,7 +50,7 @@ export function SideBarLayout({ children }: { children: React.ReactNode }) {
                     {/* Menu */}
                     <button
                         onClick={handleSideBar}
-                        className="w-9 h-9 rounded-lg flex items-center justify-center text-white hover:bg-slate-800 transition-all duration-200 cursor-pointer"
+                        className="w-9 h-9 rounded-lg flex items-center justify-center text-white hover:bg-white/15 transition-all duration-200 cursor-pointer"
                     >
                         <IoIosMenu size={28} />
                     </button>
@@ -64,7 +64,7 @@ export function SideBarLayout({ children }: { children: React.ReactNode }) {
                                 Mapa de Carregamento
                             </h1>
 
-                            <p className="text-xs text-gray-400">
+                            <p className="text-xs text-petruz-200">
                                 Sistema de gerenciamento
                             </p>
 
@@ -87,7 +87,7 @@ export function SideBarLayout({ children }: { children: React.ReactNode }) {
                             onClick={() =>
                                 setPerfilAberto(aberto => !aberto)
                             }
-                            className="flex items-center gap-3 px-2 py-1.5 rounded-lg hover:bg-slate-950 transition cursor-pointer"
+                            className="flex items-center gap-3 px-2 py-1.5 rounded-lg hover:bg-white/15 transition cursor-pointer"
                         >
 
                             <IoPersonCircleOutline
@@ -103,8 +103,8 @@ export function SideBarLayout({ children }: { children: React.ReactNode }) {
 
                                 <p
                                     className={`text-xs ${session?.user.role === 'admin'
-                                        ? 'text-green-600'
-                                        : 'text-gray-400'
+                                        ? 'text-petruz-orange'
+                                        : 'text-petruz-200'
                                         }`}
                                 >
                                     {session?.user.role === 'admin'
@@ -128,21 +128,21 @@ export function SideBarLayout({ children }: { children: React.ReactNode }) {
 
                     {/* Logout */}
                     <button
-                        className="relative p-2.5 rounded-lg hover:bg-slate-800 transition"
+                        className="relative p-2.5 rounded-lg hover:bg-white/15 transition"
                         onClick={() => {
                             signOut({ callbackUrl: '/' })
                         }}
                     >
                         <IoIosLogOut
                             size={22}
-                            className="text-red-600 cursor-pointer"
+                            className="text-white cursor-pointer"
                         />
                     </button>
 
                 </div>
 
             </header>
-            <div className="flex h-[calc(100vh-60px)] bg-gray-200">
+            <div className="flex h-[calc(100vh-60px)] bg-petruz-rose">
 
                 <SideBar collapsed={sidebarCollapsed} />
 

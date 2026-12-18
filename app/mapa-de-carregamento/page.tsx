@@ -1,11 +1,12 @@
 'use client'
 
-import { proximoCodeAction, saveMapa, updateMapaAction } from "@/actions/mapaActions/saveMapa";
+import { deleteMapaAction, proximoCodeAction, saveMapa, updateMapaAction } from "@/actions/mapaActions/saveMapa";
 import {
   findMapaDeCarregamentoByCodeAction,
   findMapaLinesAction
 } from "@/actions/mapaDeCarregamentoActions/mapaDeCarregamentoActions";
 import { loadExcel } from "@/actions/xlsxActions/xlsxActions";
+import BuscaMapaForm from "@/components/forms/BuscaMapaForm";
 import ListaPedidosVenda from "@/components/forms/ListaPedidosForm";
 import { NotaSaidaDetalhes } from "@/components/forms/NotaSaidaForm";
 import { PedidoDetalhes } from "@/components/forms/PedidoVendaForm";
@@ -18,12 +19,11 @@ import { MapaLine } from "@/components/tables/MapaLine";
 import { SideBarLayout } from "@/components/topbar/TopBar";
 import { useItems } from "@/hooks/useItems";
 import { IMapaCab } from "@/types/MapaCab";
-import { IMapaLine } from "@/types/MapaLine";
 import { IMapaLinePayload } from "@/types/MapaLinePayload";
 import { useSession } from "next-auth/react";
 import { useEffect, useState } from "react";
 import { AiOutlineLoading3Quarters } from "react-icons/ai";
-import { FaFileInvoice, FaFileInvoiceDollar, FaPlus, FaRegSave, FaSearch, FaTruck } from "react-icons/fa";
+import { FaFileInvoice, FaFileInvoiceDollar, FaPlus, FaRegSave, FaRegTrashAlt, FaTruck } from "react-icons/fa";
 import { IoDocumentTextOutline, IoSearchOutline } from "react-icons/io5";
 import { LuSheet } from "react-icons/lu";
 
@@ -33,7 +33,10 @@ export default function MapaDeCarregamento() {
   const [isModalPedidoVisible, setModalPedidoVisible] = useState<boolean>(false)
   const [isModalNotaVisible, setModalNotaVisible] = useState<boolean>(false)
   const [isModalPickPedidoVisible, setModalPickPedidoVisible] = useState<boolean>(false)
+  const [isModalBuscaMapaVisible, setModalBuscaMapaVisible] = useState<boolean>(false)
   const [mode, setMode] = useState<'create' | 'update'>('create');
+  // Code do mapa aberto pela URL: é ele que a exclusão apaga, não o campo editável
+  const [codeCarregado, setCodeCarregado] = useState<string | null>(null);
   const [loading, setLoading] = useState<boolean>(false)
   const { items, loadItems } = useItems();
 
@@ -60,6 +63,7 @@ export default function MapaDeCarregamento() {
   });
 
   const [isModalVisible, setModalVisible] = useState(false);
+  const [editingLine, setEditingLine] = useState<IMapaLinePayload | null>(null);
 
   const handleModal = () => {
     setModalVisible(prev => !prev);
@@ -85,15 +89,10 @@ export default function MapaDeCarregamento() {
     loadItems(numPedido);
   }
 
-  const updateLine = (id: string, newLine: IMapaLine) => {
-    const payload: IMapaLinePayload = {
-      ...newLine,
-      LineId: newLine.LineId ?? undefined,
-    };
-
+  const updateLine = (id: string, newLine: IMapaLinePayload) => {
     setLines(prev =>
       prev.map(line =>
-        line.id === id ? payload : line
+        line.id === id ? newLine : line
       )
     );
   };
@@ -166,6 +165,26 @@ export default function MapaDeCarregamento() {
     setLoading(false)
   };
 
+  const handleDelete = async () => {
+    if (!codeCarregado) return
+    if (!confirm(`Excluir o mapa de carregamento ${codeCarregado}?\n\nEle será apagado do SAP e não poderá ser recuperado pelo sistema.`)) {
+      return
+    }
+    setLoading(true)
+    try {
+      const result = await deleteMapaAction(codeCarregado)
+      alert(result.msg)
+      if (result.success) {
+        location.href = '/mapa-de-carregamento'
+        return
+      }
+    } catch (err) {
+      console.error(err)
+      alert('Falha ao excluir o mapa de carregamento')
+    }
+    setLoading(false)
+  };
+
   useEffect(() => {
 
     const url = new URLSearchParams(location.search);
@@ -192,6 +211,7 @@ export default function MapaDeCarregamento() {
         id: generateId()
       }));
       setMapaCab(mapaCab);
+      setCodeCarregado(code);
       setLines(mapaLinesWithId);
       await loadItems(mapaCab.U_NPedido)
       setLoading(false)
@@ -211,7 +231,7 @@ export default function MapaDeCarregamento() {
 
   const inputClass =
     "w-full px-2.5 py-1 text-xs bg-gray-50 border border-gray-200 rounded-md bg-white" +
-    "focus:ring-1 focus:ring-blue-500/20 focus:border-blue-500 " +
+    "focus:ring-1 focus:ring-petruz-700/20 focus:border-petruz-600 " +
     "outline-none transition";
 
   const labelClass =
@@ -237,7 +257,7 @@ export default function MapaDeCarregamento() {
                 {/* INFORMAÇÕES GERAIS */}
                 <div className="p-3">
 
-                  <div className="flex items-center gap-2 text-slate-600 font-semibold border-b border-gray-100 pb-2 mb-2">
+                  <div className="flex items-center gap-2 text-petruz-700 font-semibold border-b border-gray-100 pb-2 mb-2">
                     <FaFileInvoice className="text-xs" />
 
                     <h2 className="text-xs tracking-wide uppercase">
@@ -265,15 +285,9 @@ export default function MapaDeCarregamento() {
                           }
                         />
                         <button
-                          title="Buscar Mapa existente"
-                          className='bg-blue-600 px-2 py-1 ml-1 text-white rounded cursor-pointer'
-                          onClick={() => {
-                            if (!mapaCab.Code) {
-                              alert('Digite o código do mapa para fazer a busca')
-                              return
-                            }
-                            location.href = `/mapa-de-carregamento?code=${mapaCab.Code}`
-                          }}>
+                          title="Buscar mapa por Code, pedido, DataLog ou lacre"
+                          className='bg-petruz-700 px-2 py-1 ml-1 text-white rounded cursor-pointer'
+                          onClick={() => setModalBuscaMapaVisible(true)}>
                           <IoSearchOutline />
                         </button>
                       </div>
@@ -304,10 +318,10 @@ export default function MapaDeCarregamento() {
                             }
                           }}
                         />
-                        <button title="Informações do Pedido" className='bg-slate-600 px-2 py-1 ml-1 text-white rounded cursor-pointer' onClick={handlePedidoModal}>
+                        <button title="Informações do Pedido" className='bg-petruz-900 px-2 py-1 ml-1 text-white rounded cursor-pointer' onClick={handlePedidoModal}>
                           <IoDocumentTextOutline />
                         </button>
-                        <button title="Informações da NF" className='bg-orange-500 px-2 py-1 ml-1 text-white rounded cursor-pointer' onClick={handleNotaModal}>
+                        <button title="Informações da NF" className='bg-petruz-orange px-2 py-1 ml-1 text-white rounded cursor-pointer' onClick={handleNotaModal}>
                           <FaFileInvoiceDollar />
                         </button>
                       </div>
@@ -401,7 +415,7 @@ export default function MapaDeCarregamento() {
                 {/* DADOS LOGÍSTICOS */}
                 <div className="p-3">
 
-                  <div className="flex items-center gap-2 text-slate-600 font-semibold border-b border-gray-100 pb-2 mb-2">
+                  <div className="flex items-center gap-2 text-petruz-700 font-semibold border-b border-gray-100 pb-2 mb-2">
 
                     <FaTruck className="text-xs" />
 
@@ -529,7 +543,7 @@ export default function MapaDeCarregamento() {
                   <button
                     onClick={handleModal}
                     type="button"
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-slate-600 hover:bg-blue-700 text-white text-[11px] font-medium rounded-md shadow-sm transition"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-petruz-900 hover:bg-petruz-800 text-white text-[11px] font-medium rounded-md shadow-sm transition"
                   >
                     <FaPlus size={10} />
                     Adicionar
@@ -656,7 +670,7 @@ export default function MapaDeCarregamento() {
                           items={items}
                           numPedido={mapaCab.U_NPedido}
                           line={line}
-                          onChange={updateLine}
+                          onEdit={setEditingLine}
                           removeLine={removeLine}
                         />
 
@@ -670,6 +684,18 @@ export default function MapaDeCarregamento() {
                 {/* BOTÃO SALVAR */}
                 <div className="flex justify-end mt-2">
 
+                  {mode === 'update' && codeCarregado && (
+                    <button
+                      onClick={handleDelete}
+                      disabled={loading}
+                      type="button"
+                      className="mr-auto inline-flex items-center justify-center gap-2 px-4 py-1.5 bg-red-600 hover:bg-red-700 disabled:opacity-60 text-white text-xs font-medium rounded-md shadow-sm transition"
+                    >
+                      <FaRegTrashAlt size={12} />
+                      Excluir
+                    </button>
+                  )}
+
                   <button
                     onClick={exportSheet}
                     type="button"
@@ -682,7 +708,7 @@ export default function MapaDeCarregamento() {
                   <button
                     onClick={handleSave}
                     type="button"
-                    className="inline-flex items-center justify-center gap-2 px-4 py-1.5 bg-slate-600 hover:bg-blue-700 text-white text-xs font-medium rounded-md shadow-sm transition"
+                    className="inline-flex items-center justify-center gap-2 px-4 py-1.5 bg-petruz-900 hover:bg-petruz-800 text-white text-xs font-medium rounded-md shadow-sm transition"
                   >
                     <FaRegSave size={13} />
                     {mode === 'create' ? 'Salvar' : 'Atualizar'}
@@ -707,11 +733,23 @@ export default function MapaDeCarregamento() {
             handleModal={handleModal}
           />
         )}
+        {editingLine && (
+          <ModalLinha
+            addLine={addLine}
+            updateLine={updateLine}
+            initialLine={editingLine}
+            itemsCode={items}
+            numPedido={mapaCab.U_NPedido}
+            title="Editar Item"
+            handleModal={() => setEditingLine(null)}
+          />
+        )}
         {/* MODAL PEDIDO DE VENDA */}
         {isModalPedidoVisible ? <ModalPedidoVenda title="Pedido de Venda" setModalVisible={handlePedidoModal} Node={<PedidoDetalhes numPedido={mapaCab.U_NPedido} />} /> : null}
         {/* MODAL NF SAÍDA */}
         {isModalNotaVisible ? <ModalNotaSaida title="NF Saída" setModalVisible={handleNotaModal} Node={<NotaSaidaDetalhes numPedido={mapaCab.U_NPedido} />} /> : null}
 
+        {isModalBuscaMapaVisible ? <ModalPickPedido title="Buscar Mapa de Carregamento" setModalVisible={() => setModalBuscaMapaVisible(false)} Node={<BuscaMapaForm codeInicial={mapaCab.Code ?? ''} onSelectMapa={(code) => { location.href = `/mapa-de-carregamento?code=${encodeURIComponent(code)}` }} />} /> : null}
         {isModalPickPedidoVisible ? <ModalPickPedido title="Selecionar Pedido" setModalVisible={setModalPickPedidoVisible} Node={<ListaPedidosVenda onSelectPedido={setNumPedido} />} /> : null}
       </div>
     </SideBarLayout>

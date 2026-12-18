@@ -4,7 +4,6 @@ import { IoClose } from "react-icons/io5";
 import { MdOutlineClose } from "react-icons/md";
 import { LinhaForm } from "../forms/LinhaForm";
 import { IoIosCloseCircle } from "react-icons/io";
-import { IMapaLine } from "@/types/MapaLine";
 import { IMapaLinePayload } from "@/types/MapaLinePayload";
 
 interface ModalLinhaProps {
@@ -13,7 +12,8 @@ interface ModalLinhaProps {
     handleModal: Function
     title: string
     addLine: (line: IMapaLinePayload) => void
-    updateLine?: (id: string, newLine: IMapaLine) => void
+    updateLine?: (id: string, line: IMapaLinePayload) => void
+    initialLine?: IMapaLinePayload
 }
 
 export function ModalLinha(props: ModalLinhaProps) {
@@ -31,6 +31,8 @@ export function ModalLinha(props: ModalLinhaProps) {
                     itemsCode={props.itemsCode} 
                     numPedido={props.numPedido}
                     handleModal={props.handleModal}
+                    initialLine={props.initialLine}
+                    updateLine={props.updateLine}
                 />}
             </div>
         </div>

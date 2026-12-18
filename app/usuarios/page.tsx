@@ -32,7 +32,7 @@ function getRoleClass(role: string) {
             return "bg-orange-100 text-orange-700"
 
         default:
-            return "bg-blue-100 text-blue-700"
+            return "bg-petruz-100 text-petruz-800"
     }
 }
 export default function Usuarios() {
@@ -76,7 +76,7 @@ export default function Usuarios() {
                                 </div>
 
                                 <button
-                                    className="inline-flex items-center gap-2 px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium rounded-lg shadow-xs transition"
+                                    className="inline-flex items-center gap-2 px-3 py-1.5 bg-petruz-700 hover:bg-petruz-800 text-white text-xs font-medium rounded-lg shadow-xs transition"
                                     onClick={() => {
                                         setSelectedUsuario(null)
                                         setModalMode('create')
@@ -232,8 +232,8 @@ export default function Usuarios() {
                                                     p-2
                                                     rounded-lg
                                                     text-gray-500
-                                                    hover:text-blue-600
-                                                    hover:bg-blue-50
+                                                    hover:text-petruz-700
+                                                    hover:bg-petruz-50
                                                     transition
                                                 "
                                                             >

@@ -11,7 +11,7 @@
 
 /* Cabeçalho */
 .header {
-    border-bottom: 2px solid #1a365d;
+    border-bottom: 2px solid #812160;
     padding-bottom: 12px;
     margin-bottom: 20px;
 }
@@ -24,7 +24,7 @@
 .titulo {
     font-size: 20px;
     font-weight: bold;
-    color: #1a365d;
+    color: #812160;
     text-transform: uppercase;
     letter-spacing: 0.5px;
 }
@@ -44,7 +44,7 @@
 .codigo-valor {
     font-size: 16px;
     font-weight: bold;
-    color: #1a365d;
+    color: #812160;
 }
 
 /* Seções Principais */
@@ -55,11 +55,11 @@
 .section-title {
     font-size: 12px;
     font-weight: bold;
-    color: #1a365d;
+    color: #812160;
     text-transform: uppercase;
     background-color: #f1f5f9;
     padding: 6px 10px;
-    border-left: 4px solid #1a365d;
+    border-left: 4px solid #812160;
     margin-bottom: 8px;
 }
 
@@ -105,7 +105,7 @@
 }
 
 .address strong {
-    color: #1a365d;
+    color: #812160;
     font-size: 13px;
 }
 
@@ -144,8 +144,8 @@
 }
 
 .valor {
-    background-color: #eff6ff;
-    border: 1px solid #bfdbfe;
+    background-color: #fbf3f8;
+    border: 1px solid #efc7dd;
     padding: 10px 14px;
     display: flex;
     justify-content: space-between;
@@ -155,14 +155,14 @@
 
 .valor .label {
     font-size: 12px;
-    color: #1e40af;
+    color: #812160;
     margin-bottom: 0;
 }
 
 .valor .value {
     font-size: 16px;
     font-weight: bold;
-    color: #1e3a8a;
+    color: #51294f;
 }
 
 /* Bloco de Assinaturas */
@@ -227,7 +227,7 @@
     }
 
     .valor {
-        background-color: #eff6ff !important;
+        background-color: #fbf3f8 !important;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
     }

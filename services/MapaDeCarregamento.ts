@@ -9,6 +9,7 @@ import { registerLog } from "./Log";
 import { ILog } from "@/types/Log";
 import { requireAuth } from "@/lib/auth";
 import { saveMapaLowDB } from "@/lib/lowdb";
+import { sapFetch } from "@/lib/sap/sapFetch";
 
 const HANA_DATABASE = process.env.HANA_DATABASE
 
@@ -535,4 +536,108 @@ function formatarDataSAP(data: any) {
     }
 
     return date.toISOString().split("T")[0]
+}
+export type CampoBuscaMapa = 'code' | 'pedido' | 'datalog' | 'lacre'
+
+export interface IMapaBusca {
+    Code: string
+    U_NPedido: number
+    U_Data: string
+    U_Lacre: string
+    U_DataLog: string
+    U_Placa: string
+    U_Motorista: string
+}
+
+export async function findMapasByCampo(campo: CampoBuscaMapa, valor: string): Promise<IMapaBusca[]> {
+    // Coluna vem de lista fixa: o valor digitado só entra como parâmetro
+    const condicoes: Record<CampoBuscaMapa, string> = {
+        // Code é numérico com zeros à esquerda: "1" e "0001" encontram o mesmo mapa
+        code: `CAST(T0."Code" AS INTEGER) = ?`,
+        pedido: `T0."U_NPedido" = ?`,
+        datalog: `UPPER(T0."U_DataLog") LIKE UPPER(?) ESCAPE '\\'`,
+        lacre: `UPPER(T0."U_Lacre") LIKE UPPER(?) ESCAPE '\\'`,
+    }
+    const condicao = condicoes[campo]
+    if (!condicao) throw new Error('Campo de busca inválido')
+
+    const parametro = campo === 'pedido' || campo === 'code'
+        ? Number(valor)
+        : `%${valor.replace(/[\\%_]/g, '\\$&')}%`
+
+    const conn = await getHanaConnection()
+    const sql = `
+        SELECT TOP 100
+            T0."Code",
+            T0."U_NPedido",
+            T0."U_Data",
+            T0."U_Lacre",
+            T0."U_DataLog",
+            T0."U_Placa",
+            T0."U_Motorista"
+        FROM "${HANA_DATABASE}"."@MAP_CAR_CAB" T0
+        WHERE ${condicao}
+        ORDER BY T0."U_Data" DESC, T0."Code" DESC
+    `
+
+    return new Promise<IMapaBusca[]>((resolve, reject) => {
+        conn.execute(
+            sql,
+            [parametro],
+            (err, res) => {
+                if (err) {
+                    console.log(err)
+                    conn.close()
+                    reject(err);
+                    return;
+                }
+
+                conn.close()
+                resolve(res as IMapaBusca[]);
+            }
+        );
+    });
+}
+
+export async function deleteMapaHana(code: string, usuarioId: string): Promise<{ success: boolean, msg: string }> {
+    // O Code vai na URL do SAP: só aceita dígitos
+    if (!/^\d+$/.test(code)) {
+        return { success: false, msg: 'Código de mapa inválido.' }
+    }
+
+    const cab = await findMapaDeCarregamentoByCode(code)
+    if (!cab) {
+        return { success: false, msg: `Mapa ${code} não encontrado.` }
+    }
+    const linhas = await findMapaLinesByCode(code)
+
+    // Cópia de segurança antes de apagar: a exclusão no SAP não tem volta
+    await saveMapaLowDB({ acao: 'exclusao', excluidoEm: new Date().toISOString(), usuarioId, cab, linhas })
+
+    const url = `${process.env.SAP_URL}/b1s/v2/MAP_CAR('${code}')`
+    try {
+        const response = await sapFetch(url, { method: 'DELETE' })
+        const responseText = await response.text()
+
+        console.log("========== DELETE SAP ==========")
+        console.log("URL:", url)
+        console.log("Status:", response.status)
+
+        if (!response.ok) {
+            throw new Error(`SAP Service Layer retornou ${response.status}: ${responseText}`)
+        }
+
+        await registerLog({
+            acao: "Exclusão de Mapa de Carregamento",
+            usuarioId,
+            entidade: "MAP_CAR",
+            entidadeId: code
+        })
+
+        return { success: true, msg: `Mapa ${code} excluído com sucesso.` }
+    } catch (err) {
+        console.error("========== ERRO AO EXCLUIR NO SAP ==========")
+        console.error(err)
+        return { success: false, msg: 'Falha ao excluir o mapa no SAP.' }
+    }
 }
